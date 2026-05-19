@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>アイコン生成ツール</title>
+<style>
+  body { font-family: sans-serif; padding: 30px; background: #fff5f9; }
+  canvas { display: none; }
+  .preview { display: flex; gap: 20px; align-items: flex-end; margin: 20px 0; }
+  img { border-radius: 20%; box-shadow: 0 4px 16px rgba(196,77,255,0.3); }
+  button {
+    display: block; margin: 8px 0; padding: 10px 24px;
+    background: linear-gradient(135deg, #ff6b9d, #c44dff);
+    color: white; border: none; border-radius: 30px;
+    font-size: 1rem; font-weight: bold; cursor: pointer;
+  }
+  .note { color: #9060b0; font-size: 0.85rem; margin-top: 16px; }
+</style>
+</head>
+<body>
+<h2>おもいで神経衰弱 アイコン生成</h2>
+<p>ボタンをクリックするとPNGがダウンロードされます。</p>
+
+<div class="preview">
+  <div>
+    <img id="prev512" width="128" height="128">
+    <p style="text-align:center;font-size:0.75rem">512px</p>
+  </div>
+  <div>
+    <img id="prev192" width="48" height="48">
+    <p style="text-align:center;font-size:0.75rem">192px</p>
+  </div>
+</div>
+
+<button onclick="download(512)">icon-512.png をダウンロード</button>
+<button onclick="download(192)">icon-192.png をダウンロード</button>
+
+<p class="note">
+  ダウンロードしたファイルを<br>
+  <code>C:\Users\takao.ueno\IdeaProjects\memory-game\</code><br>
+  に置いてください。
+</p>
+
+<canvas id="canvas"></canvas>
+
+<script>
+function drawIcon(size) {
+  const canvas = document.getElementById('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  // 背景グラデーション
+  const bg = ctx.createLinearGradient(0, 0, size, size);
+  bg.addColorStop(0, '#ff6b9d');
+  bg.addColorStop(1, '#c44dff');
+  ctx.fillStyle = bg;
+  const r = size * 0.18;
+  ctx.beginPath();
+  ctx.moveTo(r, 0);
+  ctx.lineTo(size - r, 0);
+  ctx.quadraticCurveTo(size, 0, size, r);
+  ctx.lineTo(size, size - r);
+  ctx.quadraticCurveTo(size, size, size - r, size);
+  ctx.lineTo(r, size);
+  ctx.quadraticCurveTo(0, size, 0, size - r);
+  ctx.lineTo(0, r);
+  ctx.quadraticCurveTo(0, 0, r, 0);
+  ctx.closePath();
+  ctx.fill();
+
+  // カードを2枚描く（神経衰弱らしく）
+  const cardW = size * 0.28;
+  const cardH = size * 0.38;
+  const gap = size * 0.06;
+  const totalW = cardW * 2 + gap;
+  const x1 = (size - totalW) / 2;
+  const x2 = x1 + cardW + gap;
+  const y = (size - cardH) / 2 - size * 0.04;
+
+  function drawCard(x, y, w, h, flip) {
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.25)';
+    ctx.shadowBlur = size * 0.04;
+    if (flip) {
+      ctx.fillStyle = 'rgba(255,255,255,0.95)';
+    } else {
+      const cg = ctx.createLinearGradient(x, y, x + w, y + h);
+      cg.addColorStop(0, 'rgba(255,255,255,0.35)');
+      cg.addColorStop(1, 'rgba(255,255,255,0.15)');
+      ctx.fillStyle = cg;
+    }
+    const cr = w * 0.15;
+    ctx.beginPath();
+    ctx.moveTo(x + cr, y);
+    ctx.lineTo(x + w - cr, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + cr);
+    ctx.lineTo(x + w, y + h - cr);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - cr, y + h);
+    ctx.lineTo(x + cr, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - cr);
+    ctx.lineTo(x, y + cr);
+    ctx.quadraticCurveTo(x, y, x + cr, y);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    if (flip) {
+      // ハートマーク
+      ctx.save();
+      ctx.fillStyle = '#ff6b9d';
+      const hx = x + w / 2;
+      const hy = y + h / 2;
+      const hs = w * 0.32;
+      ctx.font = `${hs * 2}px serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('💖', hx, hy);
+      ctx.restore();
+    } else {
+      // 点線ボーダー
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+      ctx.lineWidth = size * 0.012;
+      ctx.setLineDash([size * 0.025, size * 0.018]);
+      const bm = w * 0.1;
+      ctx.strokeRect(x + bm, y + bm, w - bm * 2, h - bm * 2);
+      ctx.restore();
+    }
+  }
+
+  drawCard(x1, y, cardW, cardH, false);
+  drawCard(x2, y, cardW, cardH, true);
+
+  // 下部テキスト
+  const fs = size * 0.1;
+  ctx.fillStyle = 'rgba(255,255,255,0.92)';
+  ctx.font = `bold ${fs}px 'M PLUS Rounded 1c', sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('おもいで', size / 2, y + cardH + size * 0.1);
+
+  return canvas.toDataURL('image/png');
+}
+
+function download(size) {
+  const data = drawIcon(size);
+  const a = document.createElement('a');
+  a.href = data;
+  a.download = `icon-${size}.png`;
+  a.click();
+}
+
+// プレビュー描画
+window.onload = () => {
+  document.getElementById('prev512').src = drawIcon(512);
+  document.getElementById('prev192').src = drawIcon(192);
+};
+</script>
+</body>
+</html>

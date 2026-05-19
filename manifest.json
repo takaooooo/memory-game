@@ -1,0 +1,26 @@
+{
+  "name": "おもいで神経衰弱",
+  "short_name": "神経衰弱",
+  "description": "大切な写真でペアを揃える神経衰弱ゲーム。家族・旅行・思い出の写真でオリジナルデッキを作ろう！",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff5f9",
+  "theme_color": "#ff6b9d",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

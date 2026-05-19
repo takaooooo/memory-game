@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>おもいで神経衰弱</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#ff6b9d">
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js');
+  }
+</script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=M+PLUS+Rounded+1c:wght@700;800&display=swap');
   :root { --pink:#ff6b9d; --purple:#c44dff; --yellow:#ffd93d; --mint:#6bcb77; --blue:#4d96ff; }
