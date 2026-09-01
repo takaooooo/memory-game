@@ -1,0 +1,15 @@
+{
+  "appId": "com.takaooooo.memorygame",
+  "appName": "おもいで神経衰弱",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#fff5f9"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 2000,
+      "backgroundColor": "#ff6b9d",
+      "showSpinner": false
+    }
+  }
+}
