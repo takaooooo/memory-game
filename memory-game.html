@@ -125,6 +125,9 @@
   #confetti { position:fixed; inset:0; pointer-events:none; z-index:190; display:none; }
   .float-star { position:fixed; pointer-events:none; z-index:195; animation:floatUp linear infinite; opacity:0; }
   @keyframes floatUp { 0%{transform:translateY(100vh) rotate(0);opacity:0} 10%{opacity:1} 90%{opacity:1} 100%{transform:translateY(-15vh) rotate(360deg);opacity:0} }
+
+  .home-footer { margin-top:32px; padding:16px 0 8px; text-align:center; }
+  .home-footer a { color:#c44dff; font-size:0.85rem; text-decoration:underline; }
 </style>
 </head>
 <body>
@@ -135,6 +138,9 @@
   <div class="app-sub">セットを選んで遊ぼう！</div>
   <button class="new-btn" onclick="openSetup(null)">＋ 新しいセットを作る</button>
   <div class="sets-list" id="setsList"></div>
+  <div class="home-footer">
+    <a href="privacy-policy.html">プライバシーポリシー</a>
+  </div>
 </div>
 
 <!-- SETUP -->
