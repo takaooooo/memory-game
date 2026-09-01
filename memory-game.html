@@ -571,21 +571,22 @@ window.addEventListener('resize',()=>{
 // INIT
 showHome();
 
-// === AdMob バナー（画面下部に常時表示） ===
-// ※広告ユニットIDは現在 Google 公式テストID。本番は AdMob 発行の自分のIDへ差し替える。
+// === AdMob バナー（画面下部に常時表示・本番: おもいで神経衰弱） ===
+// ⚠ 自分の端末では実広告をタップしないこと（無効なクリック＝アカウント停止リスク）。
+//   エミュレータは AdMob が自動でテストデバイス扱いになるため、検証はエミュレータで安全に行える。
 async function initAdMobBanner() {
   try {
     const cap = window.Capacitor;
     if (!cap || !cap.isNativePlatform || !cap.isNativePlatform()) return; // ネイティブ以外(Web版)では表示しない
     const AdMob = cap.Plugins && cap.Plugins.AdMob;
     if (!AdMob) return;
-    await AdMob.initialize({ initializeForTesting: true });
+    await AdMob.initialize({ initializeForTesting: false });
     await AdMob.showBanner({
-      adId: 'ca-app-pub-3940256099942544/6300978111', // ← 本番の広告ユニットIDに差し替え
+      adId: 'ca-app-pub-5136087153379043/8097755471', // 本番バナー広告ユニット
       adSize: 'BANNER',
       position: 'BOTTOM_CENTER',
       margin: 0,
-      isTesting: true // ← 本番リリース時は false（自分の広告を踏まないため公開まではテスト）
+      isTesting: false // 本番。実機の利用者には実広告が配信される（エミュは自動でテスト広告）
     });
     document.body.style.paddingBottom = '60px'; // バナー分だけ下部を空けてコンテンツの被りを防ぐ
   } catch (e) {

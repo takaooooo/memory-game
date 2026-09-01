@@ -9,11 +9,10 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
-        <!-- AdMob アプリID。※現在は Google 公式テストID。本番は AdMob で発行した
-             自分のアプリID (ca-app-pub-XXXX~YYYY) に差し替えること -->
+        <!-- AdMob アプリID（本番: おもいで神経衰弱） -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:value="ca-app-pub-5136087153379043~2350604770" />
 
         <activity
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation"
