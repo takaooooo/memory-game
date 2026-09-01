@@ -570,6 +570,29 @@ window.addEventListener('resize',()=>{
 
 // INIT
 showHome();
+
+// === AdMob バナー（画面下部に常時表示） ===
+// ※広告ユニットIDは現在 Google 公式テストID。本番は AdMob 発行の自分のIDへ差し替える。
+async function initAdMobBanner() {
+  try {
+    const cap = window.Capacitor;
+    if (!cap || !cap.isNativePlatform || !cap.isNativePlatform()) return; // ネイティブ以外(Web版)では表示しない
+    const AdMob = cap.Plugins && cap.Plugins.AdMob;
+    if (!AdMob) return;
+    await AdMob.initialize({ initializeForTesting: true });
+    await AdMob.showBanner({
+      adId: 'ca-app-pub-3940256099942544/6300978111', // ← 本番の広告ユニットIDに差し替え
+      adSize: 'BANNER',
+      position: 'BOTTOM_CENTER',
+      margin: 0,
+      isTesting: true // ← 本番リリース時は false（自分の広告を踏まないため公開まではテスト）
+    });
+    document.body.style.paddingBottom = '60px'; // バナー分だけ下部を空けてコンテンツの被りを防ぐ
+  } catch (e) {
+    console.warn('AdMob banner init failed:', e);
+  }
+}
+initAdMobBanner();
 </script>
 </body>
 </html>
